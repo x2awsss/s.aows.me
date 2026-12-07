@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aows.me</title>
+<meta property="og:title" content="aows.me">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:dark;--gold:#d8bd84}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px;background:#050816;color:#fff;font-family:'El Messiri',Tahoma,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(700px circle at 50% 0,#3b82f62b,transparent 70%);pointer-events:none}
+#particles-js{position:fixed;inset:0;pointer-events:none}
+.page{position:relative;width:100%;max-width:900px}
+.links{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:38px}
+.card{direction:rtl;display:flex;align-items:center;gap:16px;min-width:0;padding:22px 20px;border:1px solid transparent;border-radius:34px 6px;background:linear-gradient(#0a1128ee,#080d20ee) padding-box,linear-gradient(135deg,#d8bd84aa,#ffffff12 35% 65%,#d8bd8466) border-box;color:#fff;text-decoration:none;transition:transform .35s,box-shadow .35s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -18px var(--c);outline:0}
+.icon{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:1px solid #d8bd8470;font-size:22px;color:var(--gold);transition:.35s}
+.card:hover .icon,.card:focus-visible .icon{background:var(--c);border-color:var(--c);color:#fff}
+.body{min-width:0;flex:1}
+.title{display:block;font-size:20px;font-weight:700}
+.sub{display:block;direction:ltr;text-align:right;font:600 16px 'Cormorant Garamond',serif;color:#97a1b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono{font:600 28px 'Cormorant Garamond',serif;font-style:normal}
+.row{direction:ltr;display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.row a{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1px solid #d8bd8455;color:var(--gold);text-decoration:none;font-size:19px;transition:.3s}
+.row a:hover,.row a:focus-visible{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-4px)}
+dialog{margin:auto;width:min(420px,100% - 32px);padding:34px 28px 28px;border:1px solid #d8bd8488;border-radius:44px 8px;background:#0a1128;color:#fff;text-align:center;font-family:inherit}
+dialog[open]{animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}}
+dialog::backdrop{background:#03050ed9;backdrop-filter:blur(8px)}
+svg.warn{width:92px;height:92px;fill:none;stroke:var(--gold);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.tri{stroke-dasharray:240}
+dialog[open] .tri{animation:draw 1s ease}
+@keyframes draw{from{stroke-dashoffset:240}}
+h2{font-size:25px;margin:10px 0}
+dialog p{color:#a9b2c7;line-height:1.9}
+.url{direction:ltr;margin:18px 0 22px;color:var(--gold);font:600 16px 'Cormorant Garamond',serif;overflow-wrap:anywhere}
+.btns{display:flex;gap:12px}
+.btns>*{flex:1;padding:11px;border-radius:18px 4px;border:1px solid #d8bd8466;background:transparent;color:#fff;font:700 16px 'El Messiri',Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.btns>a{background:var(--gold);color:#0a1128}
+@media(max-width:760px){.card{flex-direction:column;text-align:center;gap:8px;padding:18px 6px}.body{width:100%}.sub{text-align:center}.title{font-size:16px}.links{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<main class="page">
+  <div class="links" id="links"></div>
+  <div class="row" id="row"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="t">
+  <svg class="warn" viewBox="0 0 100 100" aria-hidden="true"><path class="tri" d="M50 14 90 84H10Z"/><path d="M50 40v22M50 73v.1"/></svg>
+  <h2 id="t">تنبيه قبل الانتقال</h2>
+  <p>بيتم نقلك إلى <b id="dn"></b></p>
+  <div class="url" id="du"></div>
+  <div class="btns">
+    <a id="go" target="_blank" rel="noopener noreferrer">متابعة</a>
+    <button id="no" type="button">إلغاء</button>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+// الترتيب من اليسار لليمين: [الاسم، الحساب، الرابط، الأيقونة، اللون]
+const data=[
+ ['انستقرام','@x2aws','https://www.instagram.com/x2aws/','fa-instagram','#e1306c'],
+ ['تويتش','x2aws_','https://www.twitch.tv/x2aws_','fa-twitch','#9146ff'],
+ ['ستيم','x2aws','https://steamcommunity.com/id/x2aws/','fa-steam','#2a75a8'],
+ ['يوتيوب','@7sfy','https://www.youtube.com/@7sfy','fa-youtube','#e31b23'],
+ ['موقعي','aows.me','https://aows.me','','#3b82f6'],
+ ['إكس (تويتر)','@x2aws_','https://x.com/x2aws_','fa-x-twitter','#3a4254']
+];
+const $=id=>document.getElementById(id),dlg=$('dlg');
+data.forEach(([name,sub,url,icon,c])=>{
+  const ic=icon?`<i class="fa-brands ${icon}"></i>`:'<i class="mono">A</i>';
+  const make=(cls,html,parent)=>{
+    const a=document.createElement('a');
+    a.href=url;a.className=cls;a.innerHTML=html;a.title=name;a.style.setProperty('--c',c);
+    a.onclick=e=>{e.preventDefault();$('dn').textContent=name;$('du').textContent=url;$('go').href=url;dlg.showModal()};
+    $(parent).append(a);
+  };
+  make('card',`<span class="icon">${ic}</span><span class="body"><span class="title">${name}</span><span class="sub">${sub}</span></span>`,'links');
+  make('',ic,'row');
+});
+$('no').onclick=()=>dlg.close();
+$('go').onclick=()=>setTimeout(()=>dlg.close(),100);
+
+if(window.particlesJS&&!matchMedia('(prefers-reduced-motion:reduce)').matches)particlesJS('particles-js',{
+  particles:{number:{value:80,density:{enable:true,value_area:800}},color:{value:'#ffffff'},opacity:{value:.45,random:true},size:{value:2.5,random:true},
+    line_linked:{enable:true,distance:150,color:'#3b82f6',opacity:.15,width:1},move:{enable:true,speed:1,random:true,out_mode:'out'}},
+  retina_detect:true
+});
+</script>
+</body>
+</html>
